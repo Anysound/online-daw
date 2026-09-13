@@ -5,10 +5,14 @@ import { WaveformVisualizer } from "@/components/daw/WaveformVisualizer";
 import { SequencerGrid } from "@/components/daw/SequencerGrid";
 import { useAudioEngine } from "@/hooks/useAudioEngine";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
+import { useDraftHydration } from "@/hooks/useDraftHydration";
+import { UserMenu } from "@/components/auth/UserMenu";
+import { ProjectBar } from "@/components/projects/ProjectBar";
 
 export default function Home() {
   useAudioEngine();
   useKeyboardShortcuts();
+  const hydrated = useDraftHydration();
 
   return (
     <main className="min-h-screen bg-zinc-950 p-4 md:p-6 lg:p-8">
@@ -39,18 +43,27 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-xs text-zinc-600">
-            <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 font-mono">
-              Space
-            </kbd>
-            <span>Play/Stop</span>
-            <span className="text-zinc-800 mx-1">|</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 font-mono">
-              Shift+Del
-            </kbd>
-            <span>Clear</span>
+          <div className="flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-2 text-xs text-zinc-600">
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 font-mono">
+                Space
+              </kbd>
+              <span>Play/Stop</span>
+              <span className="text-zinc-800 mx-1">|</span>
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 font-mono">
+                Shift+Del
+              </kbd>
+              <span>Clear</span>
+            </div>
+
+            <UserMenu />
           </div>
         </div>
+
+        {/* Project: имя, сохранение, список проектов.
+            Ждём подъёма черновика из localStorage, чтобы не мигало
+            названием "Untitled" поверх реального проекта. */}
+        {hydrated ? <ProjectBar /> : <div className="h-[58px]" />}
 
         {/* Transport Controls */}
         <Transport />
